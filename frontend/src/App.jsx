@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-const API_URL = "http://localhost:3000/books";
+const API_URL = "https://library-book-management-4m9p.onrender.com/books";
 
 function App() {
   const [books, setBooks] = useState([]);
