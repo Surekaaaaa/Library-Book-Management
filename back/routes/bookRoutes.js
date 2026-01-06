@@ -94,6 +94,45 @@ router.put('/:id/category', async (req, res) => {
     }
 });
 
+// UPDATE - General update (title, author, category, publishedYear, availableCopies)
+router.put('/:id', async (req, res) => {
+  try {
+    const bookId = req.params.id;
+    const updates = req.body; // e.g., { title: "...", author: "...", publishedYear: 2022 }
+
+    const book = await Book.findById(bookId);
+    if (!book) {
+      return res.status(404).json({ message: "Book not found" });
+    }
+
+    // Apply updates dynamically
+    Object.keys(updates).forEach(key => {
+      book[key] = updates[key];
+    });
+
+    await book.save();
+
+    res.json({ message: "Book updated successfully", book });
+  } catch (error) {
+    res.status(500).json({ message: "Error updating book", error: error.message });
+  }
+});
+
+// UPDATE - Full book
+router.put('/:id', async (req, res) => {
+  try {
+    const bookId = req.params.id;
+    const updatedData = req.body;
+
+    const book = await Book.findByIdAndUpdate(bookId, updatedData, { new: true });
+    if (!book) return res.status(404).json({ message: "Book not found" });
+
+    res.json({ message: "Book updated successfully", book });
+  } catch (error) {
+    res.status(500).json({ message: "Error updating book", error: error.message });
+  }
+});
+
 // DELETE - Remove book if copies = 0
 router.delete('/:id', async (req, res) => {
     try {
